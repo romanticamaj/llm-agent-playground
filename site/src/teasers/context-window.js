@@ -18,7 +18,7 @@ export default function mount(el, ctx) {
   const ro = new ResizeObserver(resize); ro.observe(el)
   let last = performance.now(), p = 0
   const loop = (now) => {
-    const dt = Math.min(0.05, (now - last) / 1000); last = now
+    const dt = Math.max(0, Math.min(0.05, (now - last) / 1000)); last = now
     p += dt / 6; if (p > 1.18) p = 0
     const pp = Math.min(1, p)
     g.clearRect(0, 0, w, h)

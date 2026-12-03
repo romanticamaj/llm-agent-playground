@@ -18,7 +18,7 @@ export default function mount(el, ctx) {
   const N = 6
   let ang = 0, sel = 0, phase = 'orbit', pt = 0, pull = 0, lit = 0, last = performance.now()
   const loop = (now) => {
-    const dt = Math.min(0.05, (now - last) / 1000); last = now; pt += dt
+    const dt = Math.max(0, Math.min(0.05, (now - last) / 1000)); last = now; pt += dt
     g.clearRect(0, 0, w, h)
     const cx = w / 2, cy = h / 2, R = Math.min(w, h) * 0.15, OR = Math.min(w, h) * 0.36
     ang += dt * 0.4

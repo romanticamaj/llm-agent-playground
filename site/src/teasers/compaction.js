@@ -22,7 +22,7 @@ export default function mount(el, ctx) {
     return { bx0, bx1, by, bh, bw: (bx1 - bx0) / C }
   }
   const loop = (now) => {
-    const dt = Math.min(0.05, (now - last) / 1000); last = now
+    const dt = Math.max(0, Math.min(0.05, (now - last) / 1000)); last = now
     const { bx0, bx1, by, bh, bw } = geom()
     g.clearRect(0, 0, w, h)
     if (phase === 'fill') {

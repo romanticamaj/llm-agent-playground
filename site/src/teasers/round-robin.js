@@ -26,7 +26,7 @@ export default function mount(el, ctx) {
     g.fillStyle = c; g.beginPath(); g.arc(x, y, 3.2 * dpr, 0, 7); g.fill()
   }
   const loop = now => {
-    const tt = (now - start) / 1000, tc = tt % T
+    const tt = Math.max(0, now - start) / 1000, tc = tt % T
     g.clearRect(0, 0, w, h)
     g.lineCap = 'round'
     const x0 = w * 0.1, x1 = w * 0.72, laneY = i => h * (0.44 + i * 0.2)

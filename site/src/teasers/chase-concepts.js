@@ -29,7 +29,7 @@ export default function mount(el, ctx) {
     g.closePath()
   }
   const loop = (now) => {
-    const dt = Math.min(50, now - last); last = now
+    const dt = Math.max(0, Math.min(50, now - last)); last = now
     g.clearRect(0, 0, w, h)
     // 概念石柱（恆定發光，不動）
     const pillarY = h * 0.7, pillarH = h * 0.24, pw = w * 0.12, gap = w * 0.06

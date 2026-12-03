@@ -18,7 +18,7 @@ export default function mount(el, ctx) {
   const RINGS = 3
   let rings = 0, phase = 'equip', pt = 0, foc = 0, last = performance.now()
   const loop = (now) => {
-    const dt = Math.min(0.05, (now - last) / 1000); last = now; pt += dt
+    const dt = Math.max(0, Math.min(0.05, (now - last) / 1000)); last = now; pt += dt
     g.clearRect(0, 0, w, h)
     const cx = w * 0.38, cy = h / 2, R = Math.min(w, h) * 0.11
     // 相位機

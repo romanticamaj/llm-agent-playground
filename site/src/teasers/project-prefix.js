@@ -22,8 +22,8 @@ export default function mount(el, ctx) {
   const start = performance.now()
   const T = 4.6
   const loop = now => {
-    const t = (now - start) / 1000, tc = t % T
-    const round = Math.floor((now - start) / 1000 / T)
+    const t = Math.max(0, now - start) / 1000, tc = t % T
+    const round = Math.floor(Math.max(0, now - start) / 1000 / T)
     const pc = pal[round % pal.length]
     g.clearRect(0, 0, w, h)
     const cy = h / 2, u = Math.min(w, h)

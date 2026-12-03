@@ -30,7 +30,7 @@ export default function mount(el, ctx) {
     g.closePath(); g.fill()
   }
   const loop = (now) => {
-    const dt = Math.min(0.05, (now - last) / 1000); last = now
+    const dt = Math.max(0, Math.min(0.05, (now - last) / 1000)); last = now
     g.clearRect(0, 0, w, h)
     const x0 = w * 0.1, x1 = w * 0.9, top = h * 0.22, bot = h * 0.8
     // 相位機

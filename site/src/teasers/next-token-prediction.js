@@ -25,7 +25,7 @@ export default function mount(el, ctx) {
   }
   let cands = gen(), last = performance.now()
   const loop = (now) => {
-    const dt = Math.min(0.05, (now - last) / 1000); last = now; pt += dt
+    const dt = Math.max(0, Math.min(0.05, (now - last) / 1000)); last = now; pt += dt
     g.clearRect(0, 0, w, h)
     const fs = Math.max(12, h * 0.16), sp = fs * 1.02
     const committed = SENT.slice(0, idx)

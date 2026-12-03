@@ -19,7 +19,7 @@ export default function mount(el, ctx) {
   const mix = (a, b, t) => { const A = hex(a), B = hex(b); return `rgb(${A.map((v, i) => Math.round(v + (B[i] - v) * t)).join(',')})` }
   let turb = 0, phase = 'soil', out = 0, ripple = 0, carry = 0, pt = 0, last = performance.now()
   const loop = (now) => {
-    const dt = Math.min(0.05, (now - last) / 1000); last = now; pt += dt
+    const dt = Math.max(0, Math.min(0.05, (now - last) / 1000)); last = now; pt += dt
     g.clearRect(0, 0, w, h)
     const mx = w * 0.3, my = h / 2, MR = Math.min(w, h) * 0.16
     const sx0 = mx + MR * 1.2, sy = my, sx1 = w * 0.82

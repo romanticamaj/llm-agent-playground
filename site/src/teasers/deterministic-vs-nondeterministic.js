@@ -19,7 +19,7 @@ export default function mount(el, ctx) {
   const seeds = Array.from({ length: N }, () => ({ a: Math.random() * 6.28, b: 1 + Math.random() * 2.4, c: Math.random() * 6.28 }))
   let last = performance.now(), t = 0
   const loop = (now) => {
-    const dt = Math.min(0.05, (now - last) / 1000); last = now; t += dt
+    const dt = Math.max(0, Math.min(0.05, (now - last) / 1000)); last = now; t += dt
     g.clearRect(0, 0, w, h)
     const cy = h / 2, lw = Math.max(1, dpr * 1.2)
     g.globalAlpha = 0.12; g.strokeStyle = gray; g.lineWidth = dpr

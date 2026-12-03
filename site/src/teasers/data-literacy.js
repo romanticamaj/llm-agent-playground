@@ -34,7 +34,7 @@ export default function mount(el, ctx) {
     g.fill(); g.globalAlpha = 1
   }
   const loop = now => {
-    const tc = ((now - start) / 1000) % T
+    const tc = (Math.max(0, now - start) / 1000) % T
     g.clearRect(0, 0, w, h)
     g.lineJoin = 'round'
     const lit = [tc > 0.2, tc > S, tc > 2 * S]

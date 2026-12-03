@@ -22,7 +22,7 @@ export default function mount(el, ctx) {
   const ang = [-Math.PI / 2, 0, Math.PI / 2, Math.PI]
   const loop = now => {
     if (!isFinite(w) || !isFinite(h) || w <= 0 || h <= 0) { raf = requestAnimationFrame(loop); return }
-    const t = (now - start) / 1000
+    const t = Math.max(0, now - start) / 1000
     g.clearRect(0, 0, w, h)
     const cx = w / 2, cy = h / 2, rx = w * 0.3, ry = h * 0.3
     const at = a => [cx + Math.cos(a) * rx, cy + Math.sin(a) * ry]

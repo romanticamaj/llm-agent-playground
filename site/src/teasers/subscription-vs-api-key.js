@@ -35,8 +35,8 @@ export default function mount(el, ctx) {
   }
 
   const loop = now => {
-    const dt = Math.min(0.05, (now - last) / 1000); last = now
-    const tc = ((now - start) / 1000) % CYCLE
+    const dt = Math.max(0, Math.min(0.05, (now - last) / 1000)); last = now
+    const tc = (Math.max(0, now - start) / 1000) % CYCLE
     g.clearRect(0, 0, w, h)
     g.lineJoin = g.lineCap = 'round'
 

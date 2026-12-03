@@ -22,7 +22,7 @@ export default function mount(el, ctx) {
   const start = performance.now()
   const T = 3.2
   const loop = now => {
-    const t = (now - start) / 1000, tc = t % T
+    const t = Math.max(0, now - start) / 1000, tc = t % T
     g.clearRect(0, 0, w, h)
     const u = Math.min(w, h), cy = h / 2, cols = 6, chH = u * 0.075
     g.font = `${u * 0.055}px "JetBrains Mono", monospace`

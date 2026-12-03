@@ -19,7 +19,7 @@ export default function mount(el, ctx) {
   let solid = false, x = -1, dir = 1, flash = 0, blocked = false, pt = 0, phase = 'run', last = performance.now()
   const reset = () => { x = -w * 0.02; dir = 1; blocked = false; flash = 0 }
   const loop = (now) => {
-    const dt = Math.min(0.05, (now - last) / 1000); last = now
+    const dt = Math.max(0, Math.min(0.05, (now - last) / 1000)); last = now
     if (x < -0.5) reset()
     g.clearRect(0, 0, w, h)
     const gx = w * 0.62, cy = h / 2, gh = h * 0.5, R = Math.min(w, h) * 0.045, speed = w * 0.55

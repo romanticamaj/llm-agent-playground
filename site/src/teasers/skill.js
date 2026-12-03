@@ -22,7 +22,7 @@ export default function mount(el, ctx) {
   const start = performance.now()
   const T = 5.6
   const loop = now => {
-    const t = (now - start) / 1000, tc = t % T
+    const t = Math.max(0, now - start) / 1000, tc = t % T
     g.clearRect(0, 0, w, h)
     const cy = h / 2, gx = w * 0.4, sx = w * 0.8, u = Math.min(w, h)
     const seg = (a, b) => ease(clamp((tc - a) / (b - a), 0, 1))

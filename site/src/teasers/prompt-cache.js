@@ -19,7 +19,7 @@ export default function mount(el, ctx) {
   const M = 10, lens = [4, 6, 8, 10]
   let round = 0, phase = 'hit', pt = 0, lit = 0, hitFlash = 0, last = performance.now()
   const loop = (now) => {
-    const dt = Math.min(0.05, (now - last) / 1000); last = now; pt += dt
+    const dt = Math.max(0, Math.min(0.05, (now - last) / 1000)); last = now; pt += dt
     g.clearRect(0, 0, w, h)
     const prefix = round === 0 ? 0 : lens[round - 1], target = lens[round]
     // 相位機

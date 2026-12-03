@@ -23,7 +23,7 @@ export default function mount(el, ctx) {
     x: 0.05 + Math.random() * 0.9, ph: Math.random(), sp: 0.7 + Math.random() * 0.8, r: 0.5 + Math.random() * 0.8,
   }))
   const loop = now => {
-    const tt = (now - start) / 1000
+    const tt = Math.max(0, now - start) / 1000
     const gold = Math.floor(tt / T) % 2 === 1
     const tc = tt % T
     g.clearRect(0, 0, w, h)

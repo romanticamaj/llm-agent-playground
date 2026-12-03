@@ -20,7 +20,7 @@ export default function mount(el, ctx) {
   const start = performance.now()
   const M = 5, T = 6.5
   const loop = now => {
-    const t = (now - start) / 1000, tc = t % T
+    const t = Math.max(0, now - start) / 1000, tc = t % T
     g.clearRect(0, 0, w, h)
     const u = Math.min(w, h), deskY = h * 0.78
     // 桌面線

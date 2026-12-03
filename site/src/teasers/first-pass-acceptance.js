@@ -41,7 +41,7 @@ export default function mount(el, ctx) {
     g.fillText(String(n), x, y); g.globalAlpha = 1 }
   const start = performance.now()
   const loop = now => {
-    const t = (now - start) / 1000, shot = 0.95, LN = 4, Ldur = LN * shot, Rdur = 2.4
+    const t = Math.max(0, now - start) / 1000, shot = 0.95, LN = 4, Ldur = LN * shot, Rdur = 2.4
     const per = Ldur + Rdur, tc = t % per, leftPhase = tc < Ldur
     g.clearRect(0, 0, w, h)
     const rad = Math.min(w, h) * 0.17, cy = h * 0.5

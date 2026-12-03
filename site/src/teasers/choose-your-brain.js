@@ -22,7 +22,7 @@ export default function mount(el, ctx) {
   ]
   let target = 0, tx = 0.2, ty = 0.52, dwell = 0, last = performance.now(), t = 0
   const loop = (now) => {
-    const dt = Math.min(0.05, (now - last) / 1000); last = now; t += dt
+    const dt = Math.max(0, Math.min(0.05, (now - last) / 1000)); last = now; t += dt
     g.clearRect(0, 0, w, h)
     const load = 0.5 + 0.5 * Math.sin(t * 0.6) // 0..1 任務大小
     const need = load > 0.66 ? 2 : load > 0.33 ? 1 : 0 // 需要的最小容量等級

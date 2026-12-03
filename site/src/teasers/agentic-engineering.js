@@ -34,7 +34,7 @@ export default function mount(el, ctx) {
     return 0
   }
   const loop = now => {
-    const t = (now - start) / 1000, tc = t % per
+    const t = Math.max(0, now - start) / 1000, tc = t % per
     g.clearRect(0, 0, w, h)
     const cw = Math.min(w * 0.24, h * 0.5), ch = cw * 1.28, gap = cw * 0.42
     const totalW = cw * 3 + gap * 2, cy = h / 2

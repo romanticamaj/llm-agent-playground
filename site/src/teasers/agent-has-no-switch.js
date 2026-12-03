@@ -31,7 +31,7 @@ export default function mount(el, ctx) {
   const start = performance.now()
 
   const loop = now => {
-    const t = (now - start) / 1000, tc = (t % T) / T
+    const t = Math.max(0, now - start) / 1000, tc = (t % T) / T
     const u = Math.min(w, h)
     g.clearRect(0, 0, w, h)
     g.lineCap = 'round'; g.lineJoin = 'round'

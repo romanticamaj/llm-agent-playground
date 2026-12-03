@@ -22,7 +22,7 @@ export default function mount(el, ctx) {
   const LEGS = 4
   const start = performance.now()
   const loop = now => {
-    const t = (now - start) / 1000, legT = 1.5, total = LEGS * legT
+    const t = Math.max(0, now - start) / 1000, legT = 1.5, total = LEGS * legT
     const tc = t % (total + 0.9)
     g.clearRect(0, 0, w, h)
     const trackY = h * 0.42, x0 = w * 0.12, x1 = w * 0.88, span = x1 - x0

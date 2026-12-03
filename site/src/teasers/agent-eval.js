@@ -22,7 +22,7 @@ export default function mount(el, ctx) {
   const start = performance.now()
   const T = 5.0
   const loop = now => {
-    const t = (now - start) / 1000, cyc = Math.floor(t / T), tc = t % T
+    const t = Math.max(0, now - start) / 1000, cyc = Math.floor(t / T), tc = t % T
     g.clearRect(0, 0, w, h)
     const u = Math.min(w, h), cy = h / 2
     const bx = w * 0.14, bw = u * 0.16, bh = u * 0.22

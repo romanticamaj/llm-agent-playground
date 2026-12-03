@@ -34,8 +34,8 @@ export default function mount(el, ctx) {
   let ang = 0, last = performance.now()
   const start = last, T = 6.0
   const loop = now => {
-    const dt = Math.min(0.05, (now - last) / 1000); last = now
-    const t = (now - start) / 1000, tc = t % T
+    const dt = Math.max(0, Math.min(0.05, (now - last) / 1000)); last = now
+    const t = Math.max(0, now - start) / 1000, tc = t % T
     const fric = 0.5 - 0.5 * Math.cos(tc / T * Math.PI * 2)   // 0..1 週期
     const speed = 0.5 + 5.0 * (1 - fric)                       // rad/s
     const judder = fric > 0.5 ? Math.sin(t * 33) * fric * 0.06 : 0

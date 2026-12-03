@@ -26,7 +26,7 @@ export default function mount(el, ctx) {
   }))
   const start = performance.now()
   const loop = now => {
-    const t = (now - start) / 1000, per = 6, tc = t % per
+    const t = Math.max(0, now - start) / 1000, per = 6, tc = t % per
     let s
     if (tc < 1.8) s = 0
     else if (tc < 3.0) s = ease((tc - 1.8) / 1.2)

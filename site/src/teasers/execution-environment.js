@@ -29,7 +29,7 @@ export default function mount(el, ctx) {
   const start = performance.now()
 
   const loop = now => {
-    const t = (now - start) / 1000, tc = t % T
+    const t = Math.max(0, now - start) / 1000, tc = t % T
     // side: 0 = 本機（右框）, 1 = 雲端（左框）
     const side = tc < 3 ? 0
       : tc < 3.7 ? ease((tc - 3) / 0.7)

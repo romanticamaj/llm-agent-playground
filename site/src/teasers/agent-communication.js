@@ -47,7 +47,7 @@ export default function mount(el, ctx) {
   }
   const start = performance.now()
   const loop = now => {
-    const t = (now - start) / 1000, per = 2.6, tc = (t % per) / per
+    const t = Math.max(0, now - start) / 1000, per = 2.6, tc = (t % per) / per
     const trip = Math.floor(t / per), dir = trip % 2 === 0 ? 1 : -1
     g.clearRect(0, 0, w, h)
     const cy = h / 2, s = Math.min(w, h) * 0.16
