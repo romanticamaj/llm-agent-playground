@@ -62,7 +62,7 @@ const quoteItems = (s = '') =>
 
 const files = readdirSync(CONCEPTS_DIR).filter(f => /^\d+-.*\.md$/.test(f)).sort()
 const concepts = files.map(f => {
-  const src = readFileSync(join(CONCEPTS_DIR, f), 'utf8')
+  const src = readFileSync(join(CONCEPTS_DIR, f), 'utf8').replace(/\r\n/g, '\n')
   const { fm, body } = parseFrontmatter(src)
   const s = parseSections(body)
   return {
